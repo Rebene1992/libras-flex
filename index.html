@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LibrasFlex — Aprendizado Visual Modular de Libras</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f1f5f9;
+        }
+        .font-display {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        /* Animações articuladas específicas para cada movimento real de Libras */
+        @keyframes gesturePulse {
+            0%, 100% { transform: scale(1) translateY(0); }
+            50% { transform: scale(1.07) translateY(-5px); }
+        }
+        @keyframes gestureWave {
+            0%, 100% { transform: rotate(0deg) translateX(0); }
+            25% { transform: rotate(-14deg) translateX(-6px); }
+            75% { transform: rotate(14deg) translateX(6px); }
+        }
+        @keyframes gestureNod {
+            0%, 100% { transform: rotateX(0deg) translateY(0) scaleY(1); }
+            45% { transform: rotateX(28deg) translateY(10px) scaleY(0.92); }
+        }
+        @keyframes gestureThankYou {
+            0%, 100% { transform: translate(0, 0) rotate(0deg) scale(1); }
+            50% { transform: translate(12px, 14px) rotate(16deg) scale(1.08); }
+        }
+        @keyframes gestureCircle {
+            0%   { transform: translate(0px, -8px); }
+            25%  { transform: translate(9px, 0px); }
+            50%  { transform: translate(0px, 8px); }
+            75%  { transform: translate(-9px, 0px); }
+            100% { transform: translate(0px, -8px); }
+        }
+        @keyframes gestureJHook {
+            0%   { transform: translate(0, -10px) rotate(0deg); }
+            55%  { transform: translate(0, 12px) rotate(0deg); }
+            85%  { transform: translate(-14px, 12px) rotate(-18deg); }
+            100% { transform: translate(0, -10px) rotate(0deg); }
+        }
+        @keyframes gestureZZig {
+            0%   { transform: translate(-10px, -10px); }
+            33%  { transform: translate(10px, -10px); }
+            66%  { transform: translate(-10px, 10px); }
+            100% { transform: translate(10px, 10px); }
+        }
+        @keyframes gestureUpFirm {
+            0%, 100% { transform: translateY(6px); }
+            40% { transform: translateY(-12px) scale(1.04); }
+        }
+        @keyframes gestureHookPull {
+            0%, 100% { transform: translateX(0) scaleX(1); }
+            50% { transform: translateX(-10px) scaleX(0.94); }
+        }
+        @keyframes arrowFlow {
+            0%, 100% { opacity: 0.45; transform: scale(0.96); }
+            50% { opacity: 1; transform: scale(1.05); }
+        }
+
+        .animate-sign-demo     { animation: gesturePulse 1.5s ease-in-out infinite; }
+        .animate-sign-wave     { animation: gestureWave 1.1s ease-in-out infinite; transform-origin: 50% 85%; }
+        .animate-sign-nod      { animation: gestureNod 1.0s ease-in-out infinite; transform-origin: 50% 82%; }
+        .animate-sign-thankyou { animation: gestureThankYou 1.4s ease-in-out infinite; transform-origin: 50% 85%; }
+        .animate-sign-circle   { animation: gestureCircle 1.6s linear infinite; }
+        .animate-sign-jhook    { animation: gestureJHook 1.6s ease-in-out infinite; transform-origin: 50% 85%; }
+        .animate-sign-zzig     { animation: gestureZZig 1.5s ease-in-out infinite alternate; }
+        .animate-sign-up       { animation: gestureUpFirm 1.1s ease-in-out infinite; }
+        .animate-sign-pull     { animation: gestureHookPull 1.1s ease-in-out infinite; }
+
+        /* Prévia suave ao passar o mouse nos cards da estante */
+        .group:hover .bin-hand-preview {
+            animation: gesturePulse 1.3s ease-in-out infinite;
+        }
+        .svg-motion-arrow {
+            animation: arrowFlow 1.2s ease-in-out infinite;
+            transform-origin: center;
+        }
+
+        /* Estilização da barra de rolagem horizontal na esteira de soletração */
+        .conveyor-scroll::-webkit-scrollbar {
+            height: 8px;
+        }
+        .conveyor-scroll::-webkit-scrollbar-track {
+            background: #1e293b;
+            border-radius: 999px;
+        }
+        .conveyor-scroll::-webkit-scrollbar-thumb {
+            background: #475569;
+            border-radius: 999px;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <!-- CABEÇALHO MODULAR ESTILO INTERFLEX -->
+    <header class="bg-slate-900 text-white sticky top-0 z-40 shadow-lg border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-4">
+            <!-- Logo e Identidade -->
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-2xl bg-amber-400 text-slate-950 flex items-center justify-center font-display font-extrabold text-xl shadow-md">
+                    🤟
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h1 class="font-display font-extrabold text-lg sm:text-xl tracking-tight text-white">LibrasFlex</h1>
+                        <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-bold uppercase tracking-wider bg-slate-800 text-amber-400 border border-slate-700">
+                            Sistema Visual
+                        </span>
+                    </div>
+                    <p class="text-xs text-slate-400">Aprenda Libras por escaninhos visuais ilustrados</p>
+                </div>
+            </div>
+
+            <!-- Controles Direitos: Tom de Pele & Progresso -->
+            <div class="flex items-center gap-3 sm:gap-5">
+                <!-- Botão Modo Voz (Narrador Infantil) -->
+                <button onclick="toggleVoiceAuto()" id="btn-voice-toggle" title="Ativar ou desativar narração por voz" class="px-3 py-1.5 rounded-xl bg-amber-400 text-slate-950 font-extrabold text-xs flex items-center gap-1.5 shadow-sm hover:bg-amber-300 transition-all">
+                    <span id="voice-icon">🔊</span>
+                    <span class="hidden sm:inline" id="voice-label">Voz Ativa</span>
+                </button>
+
+                <!-- Seletor de Tom de Pele -->
+                <div class="hidden md:flex items-center gap-2 bg-slate-800 px-3 py-1.5 rounded-xl border border-slate-700">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Pele:</span>
+                    <button onclick="setSkinTone('light')" data-skin="light" title="Tom Claro" class="skin-btn w-5 h-5 rounded-full bg-[#ffdfc4] border-2 border-transparent transition-transform hover:scale-110"></button>
+                    <button onclick="setSkinTone('medium')" data-skin="medium" title="Tom Médio" class="skin-btn w-5 h-5 rounded-full bg-[#eab38f] border-2 border-transparent transition-transform hover:scale-110"></button>
+                    <button onclick="setSkinTone('tan')" data-skin="tan" title="Tom Moreno" class="skin-btn w-5 h-5 rounded-full bg-[#c6865c] border-2 border-transparent transition-transform hover:scale-110"></button>
+                    <button onclick="setSkinTone('dark')" data-skin="dark" title="Tom Negro" class="skin-btn w-5 h-5 rounded-full bg-[#7c4d34] border-2 border-transparent transition-transform hover:scale-110"></button>
+                </div>
+
+                <!-- Indicador de Progresso Geral -->
+                <div class="bg-slate-800 px-3.5 py-2 rounded-xl border border-slate-700 flex items-center gap-3">
+                    <div>
+                        <div class="flex items-center justify-between gap-3 text-xs font-bold mb-1">
+                            <span class="text-slate-300">Aprendidos</span>
+                            <span id="progress-text" class="text-amber-400">0/44</span>
+                        </div>
+                        <div class="w-24 sm:w-32 h-2 bg-slate-700 rounded-full overflow-hidden">
+                            <div id="progress-bar" class="h-full bg-emerald-400 rounded-full transition-all duration-300" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- NAVEGAÇÃO PRINCIPAL POR MODOS DE APRENDIZADO -->
+        <nav class="bg-slate-800/90 border-t border-slate-700/80">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 flex items-center gap-2 overflow-x-auto py-2">
+                <button onclick="switchTab('shelves')" id="tab-shelves" class="nav-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 bg-amber-400 text-slate-900 shadow-sm transition-all whitespace-nowrap">
+                    <span>🗂️</span> Estantes Visuais (Sinais)
+                </button>
+                <button onclick="switchTab('spelling')" id="tab-spelling" class="nav-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 text-slate-300 hover:bg-slate-700 transition-all whitespace-nowrap">
+                    <span>💬</span> Montar Frase (Sinais Completos)
+                </button>
+                <button onclick="switchTab('quiz')" id="tab-quiz" class="nav-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 text-slate-300 hover:bg-slate-700 transition-all whitespace-nowrap">
+                    <span>🎯</span> Treino Rápido (Quiz)
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 flex-1 w-full">
+
+        <!-- ========================================================= -->
+        <!-- ABA 1: ESTANTES VISUAIS POR SETOR (ESTILO INTERFLEX)      -->
+        <!-- ========================================================= -->
+        <section id="view-shelves" class="space-y-6">
+            <!-- Barra de Filtros e Busca -->
+            <div class="bg-white rounded-3xl border-2 border-slate-200 shadow-sm p-4 sm:p-5 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+                <div class="flex flex-wrap items-center gap-2">
+                    <button onclick="filterSector('all')" data-sector="all" class="sector-filter-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-900 text-white transition-all">
+                        Todos os Setores (48)
+                    </button>
+                    <button onclick="filterSector('A')" data-sector="A" class="sector-filter-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100 transition-all">
+                        Setor A • Alfabeto
+                    </button>
+                    <button onclick="filterSector('B')" data-sector="B" class="sector-filter-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition-all">
+                        Setor B • Números
+                    </button>
+                    <button onclick="filterSector('C')" data-sector="C" class="sector-filter-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition-all">
+                        Setor C • Dia a Dia
+                    </button>
+                </div>
+
+                <div class="relative w-full md:w-72">
+                    <input type="text" id="search-input" oninput="renderShelves()" placeholder="Buscar letra, número ou palavra..." class="w-full pl-9 pr-4 py-2 rounded-xl bg-slate-100 border border-slate-200 focus:border-amber-400 focus:bg-white focus:outline-none text-xs sm:text-sm font-medium">
+                    <span class="absolute left-3 top-2.5 text-slate-400 text-sm">🔍</span>
+                </div>
+            </div>
+
+            <!-- Container das Estantes Modulares -->
+            <div id="shelves-container" class="space-y-8"></div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- ABA 2: TRADUTOR DE FRASES (SINAIS COMPLETOS)              -->
+        <!-- ========================================================= -->
+        <section id="view-spelling" class="hidden space-y-6">
+            <div class="bg-white rounded-3xl border-2 border-slate-200 shadow-sm p-6 space-y-5">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <span class="px-2.5 py-1 rounded-lg bg-purple-100 text-purple-800 text-xs font-extrabold uppercase tracking-wider">Tradutor Visual de Frases</span>
+                        <h2 class="font-display font-extrabold text-xl sm:text-2xl text-slate-900 mt-1">Frases com Sinais Completos</h2>
+                        <p class="text-xs sm:text-sm text-slate-600">Digite uma frase ou clique nas palavras abaixo para ver o <strong>sinal completo da palavra</strong> (em vez de soletrar letra por letra).</p>
+                    </div>
+                    <button onclick="playSpellingSequence()" class="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-900 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-sm transition-all self-start md:self-center">
+                        <span>▶️</span> Reproduzir Frase
+                    </button>
+                </div>
+
+                <!-- Atalhos de Palavras com Sinal Próprio -->
+                <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mr-1">Inserir palavra:</span>
+                    <button onclick="appendPhraseWord('Oi')" class="px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-xs font-bold transition-colors">+ Oi</button>
+                    <button onclick="appendPhraseWord('Tudo bem')" class="px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-xs font-bold transition-colors">+ Tudo bem</button>
+                    <button onclick="appendPhraseWord('Obrigado')" class="px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-xs font-bold transition-colors">+ Obrigado</button>
+                    <button onclick="appendPhraseWord('Por favor')" class="px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-xs font-bold transition-colors">+ Por favor</button>
+                    <button onclick="appendPhraseWord('Desculpa')" class="px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-xs font-bold transition-colors">+ Desculpa</button>
+                    <button onclick="appendPhraseWord('Sim')" class="px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-xs font-bold transition-colors">+ Sim</button>
+                    <button onclick="appendPhraseWord('Não')" class="px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-xs font-bold transition-colors">+ Não</button>
+                    <button onclick="appendPhraseWord('Eu te amo')" class="px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-xs font-bold transition-colors">+ Eu te amo</button>
+                    <button onclick="appendPhraseWord('Bom dia')" class="px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-xs font-bold transition-colors">+ Bom dia</button>
+                    <button onclick="appendPhraseWord('Água')" class="px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-xs font-bold transition-colors">+ Água</button>
+                    <button onclick="appendPhraseWord('Ajuda')" class="px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-xs font-bold transition-colors">+ Ajuda</button>
+                    <button onclick="document.getElementById('spelling-input').value=''; renderSpelling();" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-bold transition-colors ml-auto">Limpar</button>
+                </div>
+
+                <div>
+                    <input type="text" id="spelling-input" oninput="renderSpelling()" value="Oi tudo bem obrigado" maxlength="60" placeholder="Ex: Oi tudo bem obrigado..." class="w-full px-4 py-3.5 rounded-2xl bg-slate-100 border-2 border-slate-200 focus:border-purple-500 focus:bg-white focus:outline-none font-display font-extrabold text-lg sm:text-xl text-slate-900">
+                </div>
+
+                <!-- Esteira com os cards de palavras completas -->
+                <div class="bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-800">
+                    <div id="spelling-conveyor" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3.5"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- ABA 3: TREINO RÁPIDO (QUIZ VISUAL)                        -->
+        <!-- ========================================================= -->
+        <section id="view-quiz" class="hidden">
+            <div class="max-w-2xl mx-auto bg-white rounded-3xl border-2 border-slate-200 shadow-sm overflow-hidden">
+                <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between">
+                    <div>
+                        <span id="quiz-category-label" class="text-[11px] font-bold uppercase tracking-wider text-amber-400">Setor A • Alfabeto</span>
+                        <h2 class="font-display font-extrabold text-lg sm:text-xl">Qual sinal esta mão representa?</h2>
+                    </div>
+                    <div class="px-3.5 py-1.5 rounded-xl bg-slate-800 border border-slate-700 text-xs font-extrabold text-amber-400">
+                        Sequência: <span id="quiz-streak">0 🔥</span>
+                    </div>
+                </div>
+
+                <div class="p-6 flex flex-col items-center">
+                    <div class="w-48 h-48 sm:w-56 sm:h-56 bg-gradient-to-b from-sky-50 to-slate-100 rounded-3xl border-2 border-slate-200 p-3 flex items-center justify-center shadow-inner mb-6">
+                        <div id="quiz-svg-container" class="w-full h-full flex items-center justify-center"></div>
+                    </div>
+
+                    <div id="quiz-options" class="w-full grid grid-cols-2 gap-3"></div>
+
+                    <div id="quiz-feedback" class="hidden mt-5 w-full p-4 rounded-2xl text-center font-bold text-sm"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ========================================================= -->
+    <!-- MODAL DE INSPEÇÃO DO ESCANINHO (DETALHES + SIMULAÇÃO)     -->
+    <!-- ========================================================= -->
+    <div id="sign-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/75 backdrop-blur-sm p-4">
+        <div class="bg-white w-full max-w-xl rounded-3xl border-2 border-slate-200 shadow-2xl overflow-hidden">
+            <!-- Topo do Modal -->
+            <div id="modal-header-bar" class="px-6 py-4 bg-blue-600 text-white flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <span id="modal-code" class="px-2.5 py-1 rounded-lg bg-black/25 font-mono text-xs font-bold">A-01</span>
+                    <h3 id="modal-title" class="font-display font-extrabold text-xl">Letra A</h3>
+                </div>
+                <button onclick="closeSignModal()" class="w-9 h-9 rounded-xl bg-black/20 hover:bg-black/30 flex items-center justify-center font-bold text-lg transition-colors">
+                    ✕
+                </button>
+            </div>
+
+            <!-- Corpo do Modal -->
+            <div class="p-6 space-y-5">
+                <div class="flex flex-col sm:flex-row items-center gap-6">
+                    <!-- Visor Ampliado da Mão Ilustrada -->
+                    <div class="w-48 h-48 sm:w-52 sm:h-52 shrink-0 bg-gradient-to-b from-sky-50 to-slate-100 rounded-2xl border-2 border-slate-200 p-3 flex items-center justify-center relative overflow-hidden shadow-inner">
+                        <div id="modal-svg-container" class="w-full h-full flex items-center justify-center transition-transform duration-300"></div>
+                    </div>
+
+                    <!-- Instruções Passo a Passo -->
+                    <div class="flex-1 space-y-3 text-sm">
+                        <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200">
+                            <span class="text-[11px] font-extrabold uppercase tracking-wider text-blue-600 block mb-0.5">1. Como fazer com a mão</span>
+                            <p id="modal-handshape" class="text-slate-700 font-medium leading-snug"></p>
+                        </div>
+                        <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200">
+                            <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-600 block mb-0.5">2. Onde colocar a mão</span>
+                            <p id="modal-location" class="text-slate-700 font-medium leading-snug"></p>
+                        </div>
+                        <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200">
+                            <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-600 block mb-0.5">3. Como mexer</span>
+                            <p id="modal-movement" class="text-slate-700 font-medium leading-snug"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dica de Memorização -->
+                <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 flex items-start gap-3">
+                    <span class="text-lg">💡</span>
+                    <div>
+                        <span class="text-xs font-extrabold uppercase text-amber-800 block">Dica Fácil para Lembrar</span>
+                        <p id="modal-tip" class="text-xs sm:text-sm text-amber-900 font-medium"></p>
+                    </div>
+                </div>
+
+                <!-- Botões de Ação do Modal -->
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button onclick="speakCurrentModalSign()" class="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-950 font-extrabold text-xs flex items-center gap-1.5 transition-colors shadow-sm">
+                            <span>🔊</span> Ouvir Explicação
+                        </button>
+                        <button onclick="toggleModalAnimation()" class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs flex items-center gap-1.5 transition-colors shadow-sm">
+                            <span>🎬</span> Animar
+                        </button>
+                        <button onclick="mirrorModalHand()" class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs flex items-center gap-1.5 transition-colors">
+                            <span>🪞</span> Espelhar
+                        </button>
+                    </div>
+
+                    <button onclick="toggleLearnedCurrentSign()" id="btn-mark-learned" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs flex items-center gap-1.5 shadow-sm transition-colors">
+                        <span>⭐</span> Aprendi!
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // BASE DE DADOS COMPLETA DE SINAIS EM LIBRAS
+        // ==========================================
+        const SIGNS_DATA = [
+            // SETOR A: ALFABETO MANUAL (A-Z)
+            { id: 'A', sector: 'A', code: 'A-01', label: 'Letra A', shortLabel: 'A', handshape: 'Mão fechada em punho, polegar encostado na lateral do dedo indicador.', location: 'Espaço neutro à frente do ombro.', movement: 'Estático (sem movimento).', tip: 'Punho fechado com polegar ao lado.' },
+            { id: 'B', sector: 'A', code: 'A-02', label: 'Letra B', shortLabel: 'B', handshape: 'Quatro dedos esticados e unidos para cima; polegar dobrado sobre a palma.', location: 'Espaço neutro à frente do peito.', movement: 'Estático.', tip: 'Palma aberta para frente, polegar cruzado.' },
+            { id: 'C', sector: 'A', code: 'A-03', label: 'Letra C', shortLabel: 'C', handshape: 'Dedos curvados em semicírculo formando a letra C.', location: 'Espaço neutro à frente do corpo.', movement: 'Estático.', tip: 'Desenha o próprio formato da letra C.' },
+            { id: 'D', sector: 'A', code: 'A-04', label: 'Letra D', shortLabel: 'D', handshape: 'Dedo indicador apontando para cima; os outros dedos tocam a ponta do polegar.', location: 'Espaço neutro à frente do corpo.', movement: 'Estático.', tip: 'Indicador reto + círculo com os outros dedos.' },
+            { id: 'E', sector: 'A', code: 'A-05', label: 'Letra E', shortLabel: 'E', handshape: 'Dedos curvados em garra fechada na parte superior da palma; polegar dobrado.', location: 'Espaço neutro.', movement: 'Estático.', tip: 'Dedos dobrados como garras curtas.' },
+            { id: 'F', sector: 'A', code: 'A-06', label: 'Letra F', shortLabel: 'F', handshape: 'Indicador abaixado tocando o polegar por fora; médio, anelar e mínimo esticados.', location: 'Espaço neutro.', movement: 'Estático.', tip: 'Polegar fica pelo lado de fora do indicador.' },
+            { id: 'G', sector: 'A', code: 'A-07', label: 'Letra G', shortLabel: 'G', handshape: 'Indicador esticado para cima com polegar encostado na lateral; demais dedos fechados.', location: 'Espaço neutro.', movement: 'Estático.', tip: 'Um dedo em pé com polegar colado.' },
+            { id: 'H', sector: 'A', code: 'A-08', label: 'Letra H', shortLabel: 'H', handshape: 'Indicador e médio esticados com polegar entre eles; mão gira levemente.', location: 'Espaço neutro.', movement: 'Pequeno giro de pulso para dentro.', tip: 'Dois dedos para cima com giro no pulso.' },
+            { id: 'I', sector: 'A', code: 'A-09', label: 'Letra I', shortLabel: 'I', handshape: 'Mão fechada com apenas o dedo mínimo (mindinho) esticado para cima.', location: 'Espaço neutro.', movement: 'Estático.', tip: 'Mindinho bem reto para cima.' },
+            { id: 'J', sector: 'A', code: 'A-10', label: 'Letra J', shortLabel: 'J', handshape: 'Mesma posição da letra I (dedo mínimo esticado).', location: 'Espaço neutro.', movement: 'Desenha a letra J no ar descendo e curvando.', tip: 'É a letra I desenhando um gancho no ar.' },
+            { id: 'K', sector: 'A', code: 'A-11', label: 'Letra K', shortLabel: 'K', handshape: 'Indicador e médio abertos com polegar no meio; movimento para cima.', location: 'Espaço neutro.', movement: 'Impulso curto e firme para cima.', tip: 'Igual ao H, mas empurrando para cima.' },
+            { id: 'L', sector: 'A', code: 'A-12', label: 'Letra L', shortLabel: 'L', handshape: 'Indicador esticado para cima e polegar aberto para o lado em 90 graus.', location: 'Espaço neutro.', movement: 'Estático.', tip: 'Forma exata de um L com dois dedos.' },
+            { id: 'M', sector: 'A', code: 'A-13', label: 'Letra M', shortLabel: 'M', handshape: 'Três dedos (indicador, médio e anelar) apontando unidos para baixo.', location: 'Espaço neutro.', movement: 'Estático.', tip: 'Três perninhas da letra M para baixo.' },
+            { id: 'N', sector: 'A', code: 'A-14', label: 'Letra N', shortLabel: 'N', handshape: 'Dois dedos (indicador e médio) apontando unidos para baixo.', location: 'Espaço neutro.', movement: 'Estático.', tip: 'Duas perninhas da letra N para baixo.' },
+            { id: 'O', sector: 'A', code: 'A-15', label: 'Letra O', shortLabel: 'O', handshape: 'Todos os dedos curvados tocando o polegar em círculo fechado.', location: 'Espaço neutro.', movement: 'Estático.', tip: 'Círculo fechado formando a letra O.' },
+            { id: 'P', sector: 'A', code: 'A-16', label: 'Letra P', shortLabel: 'P', handshape: 'Indicador apontado para frente, médio dobrado com polegar encostado.', location: 'Espaço neutro.', movement: 'Estático (horizontal).', tip: 'Mesma posição do K, mas deitada.' },
+            { id: 'Q', sector: 'A', code: 'A-17', label: 'Letra Q', shortLabel: 'Q', handshape: 'Indicador apontando para baixo com polegar encostado na lateral.', location: 'Espaço neutro.', movement: 'Estático.', tip: 'É a letra G apontada para o chão.' },
+            { id: 'R', sector: 'A', code: 'A-18', label: 'Letra R', shortLabel: 'R', handshape: 'Dedo médio cruzado por cima do dedo indicador esticado.', location: 'Espaço neutro.', movement: 'Estático.', tip: 'Dedos cruzados (sinal de sorte).' },
+            { id: 'S', sector: 'A', code: 'A-19', label: 'Letra S', shortLabel: 'S', handshape: 'Punho fechado com o polegar cruzado na frente dos dedos.', location: 'Espaço neutro.', movement: 'Estático.', tip: 'Diferente do A, o polegar fica na frente.' },
+            { id: 'T', sector: 'A', code: 'A-20', label: 'Letra T', shortLabel: 'T', handshape: 'Indicador dobrado com o polegar passando por dentro dele.', location: 'Espaço neutro.', movement: 'Estático.', tip: 'Inverso do F: polegar por dentro.' },
+            { id: 'U', sector: 'A', code: 'A-21', label: 'Letra U', shortLabel: 'U', handshape: 'Indicador e médio esticados e bem colados um no outro.', location: 'Espaço neutro.', movement: 'Estático.', tip: 'Dois dedos unidos para cima.' },
+            { id: 'V', sector: 'A', code: 'A-22', label: 'Letra V', shortLabel: 'V', handshape: 'Indicador e médio esticados e abertos formando um V.', location: 'Espaço neutro.', movement: 'Estático.', tip: 'Sinal de paz e amor.' },
+            { id: 'W', sector: 'A', code: 'A-23', label: 'Letra W', shortLabel: 'W', handshape: 'Indicador, médio e anelar esticados e abertos para cima.', location: 'Espaço neutro.', movement: 'Estático.', tip: 'Três dedos abertos formando um W.' },
+            { id: 'X', sector: 'A', code: 'A-24', label: 'Letra X', shortLabel: 'X', handshape: 'Dedo indicador dobrado em gancho; demais dedos fechados.', location: 'Espaço neutro.', movement: 'Puxa levemente para trás em gancho.', tip: 'Indicador em gancho puxando no ar.' },
+            { id: 'Y', sector: 'A', code: 'A-25', label: 'Letra Y', shortLabel: 'Y', handshape: 'Polegar e dedo mínimo esticados; três dedos do meio fechados.', location: 'Espaço neutro.', movement: 'Estático.', tip: 'Sinal clássico de "hang loose".' },
+            { id: 'Z', sector: 'A', code: 'A-26', label: 'Letra Z', shortLabel: 'Z', handshape: 'Dedo indicador esticado para frente.', location: 'Espaço neutro.', movement: 'Desenha o zigue-zague da letra Z no ar.', tip: 'Desenha o Z no ar com o indicador.' },
+
+            // SETOR B: NÚMEROS CARDINAIS (0-9)
+            { id: '0', sector: 'B', code: 'B-00', label: 'Número 0', shortLabel: '0', handshape: 'Dedos unidos ao polegar formando um círculo oval.', location: 'Espaço neutro.', movement: 'Estático.', tip: 'Igual à letra O.' },
+            { id: '1', sector: 'B', code: 'B-01', label: 'Número 1', shortLabel: '1', handshape: 'Apenas o dedo indicador levantado.', location: 'Espaço neutro.', movement: 'Estático.', tip: 'Um dedo levantado.' },
+            { id: '2', sector: 'B', code: 'B-02', label: 'Número 2', shortLabel: '2', handshape: 'Indicador e médio levantados e separados.', location: 'Espaço neutro.', movement: 'Estático.', tip: 'Dois dedos levantados.' },
+            { id: '3', sector: 'B', code: 'B-03', label: 'Número 3', shortLabel: '3', handshape: 'Indicador, médio e anelar levantados e separados.', location: 'Espaço neutro.', movement: 'Estático.', tip: 'Três dedos abertos para cima.' },
+            { id: '4', sector: 'B', code: 'B-04', label: 'Número 4', shortLabel: '4', handshape: 'Quatro dedos levantados e separados; polegar dobrado na palma.', location: 'Espaço neutro.', movement: 'Estático.', tip: 'Quatro dedos abertos, polegar escondido.' },
+            { id: '5', sector: 'B', code: 'B-05', label: 'Número 5', shortLabel: '5', handshape: 'Dedo médio e indicador dobrados em gancho com polegar aberto.', location: 'Espaço neutro.', movement: 'Estático.', tip: 'Mão em gancho duplo (padrão Libras).' },
+            { id: '6', sector: 'B', code: 'B-06', label: 'Número 6', shortLabel: '6', handshape: 'Polegar encostado na lateral do indicador curvado.', location: 'Espaço neutro.', movement: 'Estático.', tip: 'Polegar apoiado no indicador curvado.' },
+            { id: '7', sector: 'B', code: 'B-07', label: 'Número 7', shortLabel: '7', handshape: 'Indicador apontado para frente com polegar encostado abaixo.', location: 'Espaço neutro.', movement: 'Estático.', tip: 'Formato de número 7 inclinado.' },
+            { id: '8', sector: 'B', code: 'B-08', label: 'Número 8', shortLabel: '8', handshape: 'Mão fechada em S com leve movimento ou polegar cruzado.', location: 'Espaço neutro.', movement: 'Pequena oscilação lateral.', tip: 'Punho fechado igual à letra S.' },
+            { id: '9', sector: 'B', code: 'B-09', label: 'Número 9', shortLabel: '9', handshape: 'Polegar e indicador unidos em círculo na parte superior; demais fechados.', location: 'Espaço neutro.', movement: 'Estático.', tip: 'Círculo no topo (inverso do 6).' },
+
+            // SETOR C: CUMPRIMENTOS E PALAVRAS DO DIA A DIA
+            { id: 'OI', sector: 'C', code: 'C-01', label: 'Oi / Olá', shortLabel: 'Oi / Olá', handshape: 'Mão aberta com todos os dedos esticados ou dedo mínimo levantado.', location: 'Ao lado do rosto/ombro.', movement: 'Aceno suave de um lado para o outro.', tip: 'Aceno amigável com a mão aberta.' },
+            { id: 'TUDO_BEM', sector: 'C', code: 'C-02', label: 'Tudo bem', shortLabel: 'Tudo bem', handshape: 'Mão fechada com o polegar levantado para cima (joinha).', location: 'À frente do peito.', movement: 'Leve movimento afirmativo para frente.', tip: 'Joinha clássico para frente.' },
+            { id: 'OBRIGADO', sector: 'C', code: 'C-03', label: 'Obrigado(a)', shortLabel: 'Obrigado', handshape: 'Mão aberta com os dedos unidos.', location: 'Partindo da testa/queixo para frente.', movement: 'Leva a mão da testa em direção à pessoa.', tip: 'Saudação partindo da testa para frente.' },
+            { id: 'POR_FAVOR', sector: 'C', code: 'C-04', label: 'Por favor', shortLabel: 'Por favor', handshape: 'Mão aberta espalmada sobre o centro do peito.', location: 'Centro do peito.', movement: 'Movimento circular suave no peito.', tip: 'Círculo suave com a mão no peito.' },
+            { id: 'DESCULPA', sector: 'C', code: 'C-05', label: 'Desculpa', shortLabel: 'Desculpa', handshape: 'Mão em configuração Y (polegar e mínimo esticados).', location: 'Queixo.', movement: 'Encosta o polegar no queixo com leve giro.', tip: 'Mão em Y tocando o queixo.' },
+            { id: 'SIM', sector: 'C', code: 'C-06', label: 'Sim', shortLabel: 'Sim', handshape: 'Mão fechada em punho (letra S).', location: 'Espaço neutro.', movement: 'Balança o punho para frente e para baixo (como aceno de cabeça).', tip: 'Punho balançando para baixo como "sim".' },
+            { id: 'NAO', sector: 'C', code: 'C-07', label: 'Não', shortLabel: 'Não', handshape: 'Dedo indicador levantado para cima.', location: 'Espaço neutro.', movement: 'Balança o indicador de um lado para o outro.', tip: 'Indicador balançando negativamente.' },
+            { id: 'EU_TE_AMO', sector: 'C', code: 'C-08', label: 'Eu te amo', shortLabel: 'Eu te amo', handshape: 'Polegar, indicador e dedo mínimo esticados (I + L + Y).', location: 'À frente do peito.', movement: 'Estático ou leve avanço afetivo.', tip: 'Sinal universal ILY (I + L + Y).' },
+            { id: 'BOM_DIA', sector: 'C', code: 'C-09', label: 'Bom dia', shortLabel: 'Bom dia', handshape: 'Mão aberta partindo da boca seguida de mão aberta subindo como o sol.', location: 'Boca e espaço frontal.', movement: 'Da boca para frente + abertura para cima.', tip: 'Sinal de "Bom" + sol nascendo.' },
+            { id: 'AGUA', sector: 'C', code: 'C-10', label: 'Água', shortLabel: 'Água', handshape: 'Mão em L com polegar encostado no queixo.', location: 'Queixo.', movement: 'Indicador balança duas vezes para frente.', tip: 'Mão em L no queixo mexendo o indicador.' },
+            { id: 'AJUDA', sector: 'C', code: 'C-11', label: 'Ajuda', shortLabel: 'Ajuda', handshape: 'Mão aberta apoiando e empurrando a outra mão para frente.', location: 'À frente do corpo.', movement: 'Movimento firme para frente em apoio.', tip: 'Mão empurrando para frente em apoio.' },
+            { id: 'CASA', sector: 'C', code: 'C-12', label: 'Casa', shortLabel: 'Casa', handshape: 'Mãos inclinadas formando um telhado triangular.', location: 'À frente do peito.', movement: 'Pontas dos dedos se tocam no alto.', tip: 'Desenha o telhado de uma casa.' }
+        ];
+
+        const SECTORS_CONFIG = {
+            A: { title: 'Setor A • Alfabeto Manual (A–Z)', subtitle: 'Configurações básicas para soletrar nomes e palavras', headerBg: 'bg-blue-600', badgeText: 'text-white', borderHover: 'hover:border-blue-500' },
+            B: { title: 'Setor B • Números Cardinais (0–9)', subtitle: 'Contagem, idades, horários e quantidades', headerBg: 'bg-emerald-600', badgeText: 'text-white', borderHover: 'hover:border-emerald-500' },
+            C: { title: 'Setor C • Cumprimentos & Dia a Dia', subtitle: 'Expressões essenciais de comunicação imediata', headerBg: 'bg-amber-500', badgeText: 'text-slate-950', borderHover: 'hover:border-amber-500' }
+        };
+
+        const SKIN_PALETTES = {
+            light:  { base: '#ffdfc4', shade: '#e8b996', line: '#7c4d34', nail: '#fff5ee' },
+            medium: { base: '#eab38f', shade: '#cc8f68', line: '#5e351e', nail: '#fae4d7' },
+            tan:    { base: '#c6865c', shade: '#9e623c', line: '#452310', nail: '#e5b99c' },
+            dark:   { base: '#7c4d34', shade: '#59331f', line: '#2b1408', nail: '#a8785e' }
+        };
+
+        // ==========================================
+        // ESTADO DA APLICAÇÃO
+        // ==========================================
+        let currentSkinTone = localStorage.getItem('librasflex_skin') || 'medium';
+        let currentSectorFilter = 'all';
+        let learnedIds = new Set(JSON.parse(localStorage.getItem('librasflex_learned') || '[]'));
+
+        let activeModalSign = null;
+        let isModalAnimating = false;
+        let isModalMirrored = false;
+        let isVoiceEnabled = true;
+
+        let currentQuizSign = null;
+        let quizStreak = 0;
+
+        // ==========================================
+        // MOTOR DE VOZ (NARRADOR EM PORTUGUÊS) E SONS ALEGRES
+        // ==========================================
+        function speakText(text, force = false) {
+            if (!isVoiceEnabled && !force) return;
+            if (!('speechSynthesis' in window)) return;
+
+            window.speechSynthesis.cancel();
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'pt-BR';
+            utterance.rate = 0.96;
+            utterance.pitch = 1.1;
+
+            const voices = window.speechSynthesis.getVoices();
+            const ptVoice = voices.find(v => v.lang.includes('pt-BR') || v.lang.includes('pt'));
+            if (ptVoice) utterance.voice = ptVoice;
+
+            window.speechSynthesis.speak(utterance);
+        }
+
+        function toggleVoiceAuto() {
+            isVoiceEnabled = !isVoiceEnabled;
+            const btn = document.getElementById('btn-voice-toggle');
+            const icon = document.getElementById('voice-icon');
+            const label = document.getElementById('voice-label');
+
+            if (isVoiceEnabled) {
+                btn.className = 'px-3 py-1.5 rounded-xl bg-amber-400 text-slate-950 font-extrabold text-xs flex items-center gap-1.5 shadow-sm hover:bg-amber-300 transition-all';
+                icon.textContent = '🔊';
+                label.textContent = 'Voz Ativa';
+                speakText('Voz ativada! Clique em qualquer sinal para ouvir.', true);
+            } else {
+                window.speechSynthesis.cancel();
+                btn.className = 'px-3 py-1.5 rounded-xl bg-slate-800 text-slate-400 border border-slate-700 font-bold text-xs flex items-center gap-1.5 hover:bg-slate-700 transition-all';
+                icon.textContent = '🔇';
+                label.textContent = 'Voz Muda';
+            }
+        }
+
+        function speakSignById(signId, event) {
+            if (event) event.stopPropagation();
+            const sign = SIGNS_DATA.find(s => s.id === signId);
+            if (!sign) return;
+            speakText(`${sign.label}. ${sign.tip}`, true);
+        }
+
+        function speakCurrentModalSign() {
+            if (!activeModalSign) return;
+            speakText(`${activeModalSign.label}. ${activeModalSign.tip} ${activeModalSign.movement}`, true);
+        }
+
+        function playCheerSound(isSuccess) {
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                const ctx = new AudioCtx();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+
+                if (isSuccess) {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(523.25, ctx.currentTime);
+                    osc.frequency.setValueAtTime(659.25, ctx.currentTime + 0.1);
+                    osc.frequency.setValueAtTime(783.99, ctx.currentTime + 0.2);
+                    gain.gain.setValueAtTime(0.15, ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.45);
+                    osc.start();
+                    osc.stop(ctx.currentTime + 0.45);
+                } else {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(300, ctx.currentTime);
+                    osc.frequency.linearRampToValueAtTime(220, ctx.currentTime + 0.25);
+                    gain.gain.setValueAtTime(0.12, ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.3);
+                    osc.start();
+                    osc.stop(ctx.currentTime + 0.3);
+                }
+            } catch (e) {}
+        }
+
+        // ==========================================
+        // MOTOR DE ILUSTRAÇÃO VETORIAL (MÃO DESENHADA BONITA E INSTANTÂNEA)
+        // ==========================================
+        function getHandVisualHTML(signId) {
+            const p = SKIN_PALETTES[currentSkinTone] || SKIN_PALETTES.medium;
+            const uid = `${signId}_${Math.random().toString(36).slice(2, 7)}`;
+
+            const finger = (x, topY, botY, w = 16, opts = {}) => {
+                const rot = opts.rot ? `transform="rotate(${opts.rot} ${x} ${botY})"` : '';
+                const r = w / 2;
+                const nailH = Math.min(11, (botY - topY) * 0.26);
+                return `
+                    <g ${rot}>
+                        <rect x="${x - r}" y="${topY}" width="${w}" height="${botY - topY + 6}" rx="${r}" fill="url(#skinGrad_${uid})" stroke="${p.line}" stroke-width="2.4" />
+                        ${opts.noNail ? '' : `<rect x="${x - r + 3.5}" y="${topY + 2.5}" width="${w - 7}" height="${nailH}" rx="3.5" fill="${p.nail}" opacity="0.75" />`}
+                        <line x1="${x - r + 4}" y1="${topY + (botY - topY) * 0.48}" x2="${x + r - 4}" y2="${topY + (botY - topY) * 0.48}" stroke="${p.shade}" stroke-width="1.8" stroke-linecap="round" />
+                    </g>
+                `;
+            };
+
+            const curledFinger = (x, y, w = 16, h = 24) => `
+                <g>
+                    <rect x="${x - w/2}" y="${y}" width="${w}" height="${h}" rx="${w/2}" fill="${p.shade}" stroke="${p.line}" stroke-width="2.4" />
+                    <path d="M ${x - w/2 + 3} ${y + h - 6} Q ${x} ${y + h - 2} ${x + w/2 - 3} ${y + h - 6}" fill="none" stroke="${p.line}" stroke-width="1.6" stroke-linecap="round" />
+                </g>
+            `;
+
+            const downFinger = (x, topY, botY, w = 15) => {
+                const r = w / 2;
+                return `
+                    <g>
+                        <rect x="${x - r}" y="${topY}" width="${w}" height="${botY - topY}" rx="${r}" fill="url(#skinGrad_${uid})" stroke="${p.line}" stroke-width="2.4" />
+                        <rect x="${x - r + 3.5}" y="${botY - 11}" width="${w - 7}" height="8" rx="3" fill="${p.nail}" opacity="0.75" />
+                    </g>
+                `;
+            };
+
+            const palmAndCuff = (customPalm = '') => `
+                <g>
+                    <rect x="75" y="136" width="50" height="24" rx="7" fill="#3b82f6" stroke="#1e3a8a" stroke-width="2.4" />
+                    <rect x="75" y="136" width="50" height="7" rx="3" fill="#60a5fa" opacity="0.6" />
+                    ${customPalm || `<rect x="68" y="88" width="64" height="54" rx="22" fill="url(#skinGrad_${uid})" stroke="${p.line}" stroke-width="2.4" />`}
+                    <path d="M 80 112 Q 98 118 116 108" fill="none" stroke="${p.shade}" stroke-width="2" stroke-linecap="round" />
+                </g>
+            `;
+
+            const thumbSide = (rot = -25, x = 62, y = 104) => `
+                <g transform="rotate(${rot} ${x} ${y})">
+                    <rect x="${x - 8}" y="${y - 28}" width="16" height="36" rx="8" fill="url(#skinGrad_${uid})" stroke="${p.line}" stroke-width="2.4" />
+                    <rect x="${x - 4.5}" y="${y - 25}" width="9" height="8" rx="3" fill="${p.nail}" opacity="0.75" />
+                </g>
+            `;
+
+            const thumbAcross = (y = 104) => `
+                <g>
+                    <rect x="64" y="${y}" width="44" height="16" rx="8" fill="url(#skinGrad_${uid})" stroke="${p.line}" stroke-width="2.4" />
+                    <rect x="97" y="${y + 3.5}" width="8" height="9" rx="3" fill="${p.nail}" opacity="0.75" />
+                </g>
+            `;
+
+            const motionArrow = (pathD) => `
+                <g class="svg-motion-arrow">
+                    <path d="${pathD}" fill="none" stroke="#2563eb" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4" />
+                    <circle cx="152" cy="54" r="4" fill="#2563eb" />
+                </g>
+            `;
+
+            let inner = '';
+            switch (signId) {
+                case 'A':
+                    inner = palmAndCuff() + thumbSide(-8, 63, 108) + curledFinger(77, 82) + curledFinger(93, 80) + curledFinger(109, 82) + curledFinger(124, 86, 14, 22);
+                    break;
+                case 'B':
+                    inner = finger(77, 36, 92) + finger(93, 30, 92) + finger(109, 34, 92) + finger(124, 44, 94, 14) + palmAndCuff() + thumbAcross(104);
+                    break;
+                case 'C':
+                case '0':
+                case 'O':
+                    inner = `
+                        <rect x="76" y="138" width="48" height="22" rx="7" fill="#3b82f6" stroke="#1e3a8a" stroke-width="2.4" />
+                        <path d="M 124 54 C 72 44, 62 128, 122 124" fill="none" stroke="${p.line}" stroke-width="22" stroke-linecap="round" />
+                        <path d="M 124 54 C 72 44, 62 128, 122 124" fill="none" stroke="url(#skinGrad_${uid})" stroke-width="17" stroke-linecap="round" />
+                        ${(signId === 'O' || signId === '0') ? `<circle cx="123" cy="89" r="34" fill="none" stroke="${p.line}" stroke-width="2.4" opacity="0.25" />` : ''}
+                    `;
+                    break;
+                case 'D':
+                    inner = finger(78, 32, 92) + palmAndCuff() + curledFinger(95, 86) + curledFinger(110, 88) + curledFinger(124, 90, 14, 20) + thumbAcross(100);
+                    break;
+                case 'E':
+                    inner = palmAndCuff() + curledFinger(77, 74, 16, 26) + curledFinger(93, 72, 16, 26) + curledFinger(109, 74, 16, 26) + curledFinger(124, 78, 14, 24) + thumbAcross(108);
+                    break;
+                case 'F':
+                    inner = finger(94, 34, 92) + finger(110, 36, 92) + finger(125, 46, 94, 14) + palmAndCuff() + curledFinger(77, 84, 16, 24) + thumbSide(-12, 62, 108);
+                    break;
+                case 'G':
+                case '1':
+                    inner = finger(80, 32, 92) + palmAndCuff() + curledFinger(96, 84) + curledFinger(111, 86) + curledFinger(125, 88, 14, 20) + (signId === 'G' ? thumbSide(-6, 65, 106) : thumbAcross(104));
+                    break;
+                case 'H':
+                    inner = finger(82, 34, 92) + finger(99, 34, 92) + palmAndCuff() + curledFinger(114, 86) + curledFinger(126, 88, 14, 20) + thumbAcross(104) + motionArrow('M 122 44 Q 142 36 150 52');
+                    break;
+                case 'K':
+                    inner = finger(82, 32, 92, 16, { rot: -8 }) + finger(101, 34, 92, 16, { rot: 8 }) + palmAndCuff() + curledFinger(115, 86) + curledFinger(127, 88, 14, 20) + thumbAcross(102) + motionArrow('M 146 84 L 146 46');
+                    break;
+                case 'I':
+                    inner = finger(123, 40, 94, 14) + palmAndCuff() + curledFinger(77, 84) + curledFinger(92, 84) + curledFinger(107, 84) + thumbAcross(104);
+                    break;
+                case 'J':
+                    inner = finger(123, 40, 94, 14) + palmAndCuff() + curledFinger(77, 84) + curledFinger(92, 84) + curledFinger(107, 84) + thumbAcross(104) + motionArrow('M 145 48 L 145 96 Q 145 114 128 114');
+                    break;
+                case 'L':
+                case 'AGUA':
+                    inner = finger(80, 32, 92) + thumbSide(-72, 68, 114) + palmAndCuff() + curledFinger(96, 84) + curledFinger(111, 86) + curledFinger(125, 88, 14, 20) + (signId === 'AGUA' ? motionArrow('M 105 42 Q 128 36 146 50') : '');
+                    break;
+                case 'M':
+                    inner = palmAndCuff(`<rect x="68" y="64" width="64" height="50" rx="20" fill="url(#skinGrad_${uid})" stroke="${p.line}" stroke-width="2.4" />`) + downFinger(80, 96, 134) + downFinger(98, 96, 136) + downFinger(116, 96, 134);
+                    break;
+                case 'N':
+                    inner = palmAndCuff(`<rect x="68" y="64" width="64" height="50" rx="20" fill="url(#skinGrad_${uid})" stroke="${p.line}" stroke-width="2.4" />`) + downFinger(86, 96, 136) + downFinger(106, 96, 136);
+                    break;
+                case 'P':
+                    inner = `
+                        <rect x="46" y="88" width="24" height="44" rx="7" fill="#3b82f6" stroke="#1e3a8a" stroke-width="2.4" />
+                        <rect x="66" y="76" width="54" height="58" rx="20" fill="url(#skinGrad_${uid})" stroke="${p.line}" stroke-width="2.4" />
+                        <rect x="108" y="80" width="52" height="16" rx="8" fill="url(#skinGrad_${uid})" stroke="${p.line}" stroke-width="2.4" />
+                        ${downFinger(116, 96, 134, 15)}
+                    `;
+                    break;
+                case 'Q':
+                    inner = palmAndCuff(`<rect x="70" y="62" width="60" height="48" rx="20" fill="url(#skinGrad_${uid})" stroke="${p.line}" stroke-width="2.4" />`) + downFinger(86, 94, 136, 16) + thumbSide(-155, 110, 102);
+                    break;
+                case 'R':
+                    inner = finger(86, 34, 92, 15, { rot: 10 }) + finger(98, 34, 92, 15, { rot: -10 }) + palmAndCuff() + curledFinger(114, 86) + curledFinger(126, 88, 14, 20) + thumbAcross(104);
+                    break;
+                case 'S':
+                case '8':
+                    inner = palmAndCuff() + curledFinger(77, 82) + curledFinger(93, 80) + curledFinger(109, 82) + curledFinger(124, 86, 14, 22) + thumbAcross(96);
+                    break;
+                case 'T':
+                    inner = finger(94, 34, 92) + finger(110, 36, 92) + finger(125, 46, 94, 14) + palmAndCuff() + thumbSide(12, 74, 108) + curledFinger(78, 84, 16, 24);
+                    break;
+                case 'U':
+                    inner = finger(86, 32, 92) + finger(102, 32, 92) + palmAndCuff() + curledFinger(116, 86) + curledFinger(127, 88, 14, 20) + thumbAcross(104);
+                    break;
+                case 'V':
+                case '2':
+                    inner = finger(82, 32, 92, 16, { rot: -11 }) + finger(104, 32, 92, 16, { rot: 11 }) + palmAndCuff() + curledFinger(116, 86) + curledFinger(127, 88, 14, 20) + thumbAcross(104);
+                    break;
+                case 'W':
+                case '3':
+                    inner = finger(78, 34, 92, 15, { rot: -12 }) + finger(96, 30, 92, 15) + finger(114, 34, 92, 15, { rot: 12 }) + palmAndCuff() + curledFinger(126, 88, 14, 20) + thumbAcross(104);
+                    break;
+                case 'X':
+                    inner = `
+                        <path d="M 80 92 L 80 54 Q 80 42 94 46 L 102 52" fill="none" stroke="${p.line}" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M 80 92 L 80 54 Q 80 42 94 46 L 102 52" fill="none" stroke="url(#skinGrad_${uid})" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" />
+                        ${palmAndCuff() + curledFinger(96, 84) + curledFinger(111, 86) + curledFinger(125, 88, 14, 20) + thumbAcross(104) + motionArrow('M 122 52 L 150 52')}
+                    `;
+                    break;
+                case 'Y':
+                case 'DESCULPA':
+                    inner = thumbSide(-52, 65, 110) + finger(124, 42, 94, 14, { rot: 14 }) + palmAndCuff() + curledFinger(80, 84) + curledFinger(95, 84) + curledFinger(110, 84);
+                    break;
+                case 'Z':
+                    inner = finger(84, 32, 92) + palmAndCuff() + curledFinger(100, 84) + curledFinger(114, 86) + curledFinger(126, 88, 14, 20) + thumbAcross(104) + motionArrow('M 114 42 L 150 42 L 118 72 L 152 72');
+                    break;
+                case '4':
+                    inner = finger(76, 38, 92, 14, { rot: -10 }) + finger(91, 32, 92, 14, { rot: -3 }) + finger(107, 32, 92, 14, { rot: 4 }) + finger(123, 38, 94, 14, { rot: 11 }) + palmAndCuff() + thumbAcross(104);
+                    break;
+                case '5':
+                    inner = curledFinger(80, 62, 16, 32) + curledFinger(98, 62, 16, 32) + thumbSide(-58, 65, 112) + palmAndCuff() + curledFinger(114, 86) + curledFinger(126, 88, 14, 20);
+                    break;
+                case '6':
+                    inner = `
+                        <rect x="76" y="138" width="48" height="22" rx="7" fill="#3b82f6" stroke="#1e3a8a" stroke-width="2.4" />
+                        <rect x="72" y="88" width="58" height="54" rx="22" fill="url(#skinGrad_${uid})" stroke="${p.line}" stroke-width="2.4" />
+                        <circle cx="96" cy="72" r="18" fill="none" stroke="${p.line}" stroke-width="14" />
+                        <circle cx="96" cy="72" r="18" fill="none" stroke="url(#skinGrad_${uid})" stroke-width="9" />
+                    `;
+                    break;
+                case '7':
+                    inner = `
+                        <rect x="76" y="138" width="48" height="22" rx="7" fill="#3b82f6" stroke="#1e3a8a" stroke-width="2.4" />
+                        <rect x="70" y="84" width="60" height="58" rx="22" fill="url(#skinGrad_${uid})" stroke="${p.line}" stroke-width="2.4" />
+                        <rect x="78" y="48" width="52" height="15" rx="7.5" fill="url(#skinGrad_${uid})" stroke="${p.line}" stroke-width="2.4" />
+                        <rect x="104" y="54" width="15" height="36" rx="7.5" transform="rotate(22 110 70)" fill="url(#skinGrad_${uid})" stroke="${p.line}" stroke-width="2.4" />
+                    `;
+                    break;
+                case '9':
+                    inner = `
+                        <rect x="76" y="138" width="48" height="22" rx="7" fill="#3b82f6" stroke="#1e3a8a" stroke-width="2.4" />
+                        <rect x="72" y="88" width="58" height="54" rx="22" fill="url(#skinGrad_${uid})" stroke="${p.line}" stroke-width="2.4" />
+                        <circle cx="98" cy="64" r="16" fill="none" stroke="${p.line}" stroke-width="14" />
+                        <circle cx="98" cy="64" r="16" fill="none" stroke="url(#skinGrad_${uid})" stroke-width="9" />
+                    `;
+                    break;
+                case 'OI':
+                case 'OBRIGADO':
+                case 'POR_FAVOR':
+                case 'BOM_DIA':
+                    inner = finger(76, 38, 92, 14, { rot: -8 }) + finger(91, 32, 92, 14, { rot: -2 }) + finger(107, 32, 92, 14, { rot: 3 }) + finger(123, 38, 94, 14, { rot: 9 }) + thumbSide(-38, 64, 108) + palmAndCuff() + motionArrow('M 134 44 Q 152 54 146 72');
+                    break;
+                case 'TUDO_BEM':
+                    inner = thumbSide(0, 84, 72) + palmAndCuff() + curledFinger(78, 84) + curledFinger(93, 84) + curledFinger(108, 84) + curledFinger(123, 86, 14, 22);
+                    break;
+                case 'SIM':
+                    inner = palmAndCuff() + curledFinger(77, 82) + curledFinger(93, 80) + curledFinger(109, 82) + curledFinger(124, 86, 14, 22) + thumbAcross(96) + motionArrow('M 146 56 L 146 92');
+                    break;
+                case 'NAO':
+                    inner = finger(92, 32, 92) + palmAndCuff() + curledFinger(78, 86) + curledFinger(108, 86) + curledFinger(123, 88, 14, 20) + thumbAcross(104) + motionArrow('M 118 46 L 152 46');
+                    break;
+                case 'EU_TE_AMO':
+                    inner = thumbSide(-52, 65, 110) + finger(82, 34, 92, 15) + finger(124, 42, 94, 14, { rot: 12 }) + palmAndCuff() + curledFinger(97, 84) + curledFinger(111, 84);
+                    break;
+                case 'AJUDA':
+                    inner = `
+                        <rect x="52" y="96" width="96" height="22" rx="11" fill="${p.shade}" stroke="${p.line}" stroke-width="2.4" />
+                        ${finger(78, 36, 92, 15) + finger(95, 32, 92, 15) + finger(112, 36, 92, 15) + palmAndCuff() + motionArrow('M 132 52 L 154 42')}
+                    `;
+                    break;
+                case 'CASA':
+                    inner = `
+                        <rect x="44" y="132" width="38" height="20" rx="6" transform="rotate(-25 60 140)" fill="#3b82f6" stroke="#1e3a8a" stroke-width="2.4" />
+                        <rect x="118" y="132" width="38" height="20" rx="6" transform="rotate(25 140 140)" fill="#3b82f6" stroke="#1e3a8a" stroke-width="2.4" />
+                        <rect x="50" y="76" width="54" height="22" rx="11" transform="rotate(-42 78 88)" fill="url(#skinGrad_${uid})" stroke="${p.line}" stroke-width="2.4" />
+                        <rect x="96" y="76" width="54" height="22" rx="11" transform="rotate(42 122 88)" fill="url(#skinGrad_${uid})" stroke="${p.line}" stroke-width="2.4" />
+                    `;
+                    break;
+                default:
+                    inner = palmAndCuff();
+            }
+
+            return `
+                <svg viewBox="0 0 200 175" class="w-full h-full drop-shadow-sm select-none">
+                    <defs>
+                        <linearGradient id="skinGrad_${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="${p.base}" />
+                            <stop offset="100%" stop-color="${p.shade}" />
+                        </linearGradient>
+                    </defs>
+                    <ellipse cx="100" cy="164" rx="34" ry="5" fill="#94a3b8" opacity="0.28" />
+                    ${inner}
+                </svg>
+            `;
+        }
+
+        // ==========================================
+        // ANIMAÇÕES ESPECÍFICAS POR MOVIMENTO DE LIBRAS
+        // ==========================================
+        function getSignAnimationClass(signId) {
+            const map = {
+                'OI': 'animate-sign-wave',
+                'NAO': 'animate-sign-wave',
+                'H': 'animate-sign-wave',
+                '8': 'animate-sign-wave',
+                'SIM': 'animate-sign-nod',
+                'TUDO_BEM': 'animate-sign-nod',
+                'OBRIGADO': 'animate-sign-thankyou',
+                'BOM_DIA': 'animate-sign-thankyou',
+                'AJUDA': 'animate-sign-thankyou',
+                'POR_FAVOR': 'animate-sign-circle',
+                'DESCULPA': 'animate-sign-circle',
+                'J': 'animate-sign-jhook',
+                'Z': 'animate-sign-zzig',
+                'K': 'animate-sign-up',
+                'X': 'animate-sign-pull',
+                'AGUA': 'animate-sign-pull'
+            };
+            return map[signId] || 'animate-sign-demo';
+        }
+
+        // ==========================================
+        // MODAL DE INSPEÇÃO DO SINAL
+        // ==========================================
+        function openSignModal(signId) {
+            const sign = SIGNS_DATA.find(s => s.id === signId);
+            if (!sign) return;
+
+            activeModalSign = sign;
+            isModalAnimating = true;
+            isModalMirrored = false;
+
+            const secConfig = SECTORS_CONFIG[sign.sector];
+            const headerBar = document.getElementById('modal-header-bar');
+            headerBar.className = `px-6 py-4 ${secConfig.headerBg} ${secConfig.badgeText} flex items-center justify-between`;
+
+            document.getElementById('modal-code').textContent = sign.code;
+            document.getElementById('modal-title').textContent = sign.label;
+            document.getElementById('modal-handshape').textContent = sign.handshape;
+            document.getElementById('modal-location').textContent = sign.location;
+            document.getElementById('modal-movement').textContent = sign.movement;
+            document.getElementById('modal-tip').textContent = sign.tip;
+
+            const svgContainer = document.getElementById('modal-svg-container');
+            svgContainer.innerHTML = getHandVisualHTML(sign.id);
+            svgContainer.className = `w-full h-full flex items-center justify-center transition-transform duration-300 ${getSignAnimationClass(sign.id)}`;
+            svgContainer.style.transform = 'scaleX(1)';
+
+            updateModalLearnedButton();
+
+            const modal = document.getElementById('sign-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+
+            speakText(`${sign.label}. ${sign.tip}`);
+        }
+
+        function closeSignModal() {
+            if (window.speechSynthesis) window.speechSynthesis.cancel();
+            const modal = document.getElementById('sign-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            activeModalSign = null;
+        }
+
+        function toggleModalAnimation() {
+            if (!activeModalSign) return;
+            const svgContainer = document.getElementById('modal-svg-container');
+            isModalAnimating = !isModalAnimating;
+            const animClass = getSignAnimationClass(activeModalSign.id);
+            svgContainer.className = isModalAnimating
+                ? `w-full h-full flex items-center justify-center transition-transform duration-300 ${animClass}`
+                : 'w-full h-full flex items-center justify-center transition-transform duration-300';
+        }
+
+        function mirrorModalHand() {
+            isModalMirrored = !isModalMirrored;
+            const svgContainer = document.getElementById('modal-svg-container');
+            svgContainer.style.transform = isModalMirrored ? 'scaleX(-1)' : 'scaleX(1)';
+        }
+
+        function toggleLearnedCurrentSign() {
+            if (!activeModalSign) return;
+            if (learnedIds.has(activeModalSign.id)) {
+                learnedIds.delete(activeModalSign.id);
+            } else {
+                learnedIds.add(activeModalSign.id);
+                playCheerSound(true);
+            }
+            localStorage.setItem('librasflex_learned', JSON.stringify([...learnedIds]));
+            updateModalLearnedButton();
+            updateProgressUI();
+            renderShelves();
+        }
+
+        function updateModalLearnedButton() {
+            if (!activeModalSign) return;
+            const btn = document.getElementById('btn-mark-learned');
+            if (learnedIds.has(activeModalSign.id)) {
+                btn.className = 'px-4 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-extrabold text-xs flex items-center gap-1.5 transition-colors';
+                btn.innerHTML = '<span>⭐</span> Já Aprendi!';
+            } else {
+                btn.className = 'px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs flex items-center gap-1.5 shadow-sm transition-colors';
+                btn.innerHTML = '<span>⭐</span> Aprendi!';
+            }
+        }
+
+        // ==========================================
+        // TRADUTOR DE FRASES (SINAIS COMPLETOS)
+        // ==========================================
+        const WORD_SIGN_DICTIONARY = [
+            { phrase: 'TUDO BEM', signId: 'TUDO_BEM', display: 'Tudo bem' },
+            { phrase: 'EU TE AMO', signId: 'EU_TE_AMO', display: 'Eu te amo' },
+            { phrase: 'POR FAVOR', signId: 'POR_FAVOR', display: 'Por favor' },
+            { phrase: 'BOM DIA', signId: 'BOM_DIA', display: 'Bom dia' },
+            { phrase: 'OBRIGADO', signId: 'OBRIGADO', display: 'Obrigado' },
+            { phrase: 'OBRIGADA', signId: 'OBRIGADO', display: 'Obrigada' },
+            { phrase: 'DESCULPA', signId: 'DESCULPA', display: 'Desculpa' },
+            { phrase: 'DESCULPE', signId: 'DESCULPA', display: 'Desculpe' },
+            { phrase: 'AJUDA', signId: 'AJUDA', display: 'Ajuda' },
+            { phrase: 'AJUDAR', signId: 'AJUDA', display: 'Ajudar' },
+            { phrase: 'AGUA', signId: 'AGUA', display: 'Água' },
+            { phrase: 'CASA', signId: 'CASA', display: 'Casa' },
+            { phrase: 'SIM', signId: 'SIM', display: 'Sim' },
+            { phrase: 'NAO', signId: 'NAO', display: 'Não' },
+            { phrase: 'OLA', signId: 'OI', display: 'Olá' },
+            { phrase: 'OI', signId: 'OI', display: 'Oi' }
+        ];
+
+        function normalizeWordToken(str) {
+            return str
+                .toUpperCase()
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .replace(/[^A-Z0-9\s]/g, ' ')
+                .replace(/\s+/g, ' ')
+                .trim();
+        }
+
+        function appendPhraseWord(word) {
+            const input = document.getElementById('spelling-input');
+            const current = input.value.trim();
+            input.value = current ? `${current} ${word}` : word;
+            renderSpelling();
+            speakText(word);
+        }
+
+        function renderSpelling() {
+            const input = document.getElementById('spelling-input');
+            const conveyor = document.getElementById('spelling-conveyor');
+            if (!input || !conveyor) return;
+
+            const rawText = input.value.trim();
+            if (!rawText) {
+                conveyor.innerHTML = `<div class="col-span-full text-slate-400 text-sm py-8 text-center">Digite uma frase acima ou clique nos botões de palavras para ver os sinais completos.</div>`;
+                return;
+            }
+
+            const tokens = [];
+            let remaining = normalizeWordToken(rawText);
+
+            while (remaining.length > 0) {
+                let matchedEntry = null;
+                for (const entry of WORD_SIGN_DICTIONARY) {
+                    if (remaining === entry.phrase || remaining.startsWith(entry.phrase + ' ')) {
+                        matchedEntry = entry;
+                        break;
+                    }
+                }
+
+                if (matchedEntry) {
+                    tokens.push({ type: 'word', signId: matchedEntry.signId, label: matchedEntry.display });
+                    remaining = remaining.slice(matchedEntry.phrase.length).trim();
+                } else {
+                    const nextSpaceIdx = remaining.indexOf(' ');
+                    const singleWord = nextSpaceIdx === -1 ? remaining : remaining.slice(0, nextSpaceIdx);
+                    remaining = nextSpaceIdx === -1 ? '' : remaining.slice(nextSpaceIdx + 1).trim();
+
+                    const exactCharSign = SIGNS_DATA.find(s => s.id === singleWord);
+                    if (exactCharSign) {
+                        tokens.push({ type: 'word', signId: exactCharSign.id, label: exactCharSign.shortLabel });
+                    } else {
+                        tokens.push({ type: 'spell', word: singleWord });
+                    }
+                }
+            }
+
+            conveyor.innerHTML = tokens.map((tok, idx) => {
+                if (tok.type === 'word') {
+                    const sign = SIGNS_DATA.find(s => s.id === tok.signId);
+                    const sec = SECTORS_CONFIG[sign.sector];
+                    return `
+                        <div onclick="openSignModal('${sign.id}')" class="spell-card-item cursor-pointer bg-white rounded-2xl p-3.5 border-2 border-amber-400 flex flex-col items-center shadow-md hover:-translate-y-0.5 transition-all">
+                            <div class="w-full flex items-center justify-between text-[10px] font-mono font-bold text-slate-400 mb-1.5">
+                                <span>#${idx + 1}</span>
+                                <span class="px-1.5 py-0.5 rounded ${sec.headerBg} ${sec.badgeText}">${sign.code}</span>
+                            </div>
+                            <div class="w-28 h-28 bg-gradient-to-b from-sky-50 to-slate-100 rounded-xl p-1.5 flex items-center justify-center">
+                                ${getHandVisualHTML(sign.id)}
+                            </div>
+                            <span class="mt-2 font-display font-extrabold text-base sm:text-lg text-slate-900 text-center">${tok.label}</span>
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full mt-1">Sinal Completo</span>
+                        </div>
+                    `;
+                } else {
+                    const chars = tok.word.split('').filter(c => SIGNS_DATA.some(s => s.id === c));
+                    return `
+                        <div class="spell-card-item bg-slate-800 rounded-2xl p-3.5 border-2 border-dashed border-slate-600 flex flex-col items-center justify-between shadow-md">
+                            <div class="w-full flex items-center justify-between text-[10px] font-mono font-bold text-slate-400 mb-1">
+                                <span>#${idx + 1}</span>
+                                <span class="text-amber-400">NOME / SOLETRAR</span>
+                            </div>
+                            <div class="flex flex-wrap items-center justify-center gap-1 my-auto py-1">
+                                ${chars.slice(0, 6).map(c => `
+                                    <div onclick="openSignModal('${c}')" title="Letra ${c}" class="cursor-pointer w-11 h-12 bg-white rounded-lg p-0.5 flex flex-col items-center justify-center hover:scale-105 transition-transform">
+                                        <div class="w-8 h-8">${getHandVisualHTML(c)}</div>
+                                        <span class="text-[9px] font-extrabold text-slate-800 leading-none">${c}</span>
+                                    </div>
+                                `).join('')}
+                            </div>
+                            <span class="mt-1.5 font-display font-extrabold text-sm text-white text-center">${tok.word}</span>
+                            <span class="text-[10px] text-slate-400">Sem sinal único (soletrado)</span>
+                        </div>
+                    `;
+                }
+            }).join('');
+        }
+
+        let spellingPlaybackTimer = null;
+        function playSpellingSequence() {
+            const cards = document.querySelectorAll('.spell-card-item');
+            if (!cards.length) return;
+
+            if (spellingPlaybackTimer) clearInterval(spellingPlaybackTimer);
+            cards.forEach(c => c.classList.remove('ring-4', 'ring-amber-400', 'scale-105'));
+
+            let idx = 0;
+            const highlightCard = () => {
+                cards.forEach(c => c.classList.remove('ring-4', 'ring-amber-400', 'scale-105'));
+                if (idx < cards.length) {
+                    const card = cards[idx];
+                    card.classList.add('ring-4', 'ring-amber-400', 'scale-105');
+                    const wordLabel = card.querySelector('span.font-display')?.textContent;
+                    if (wordLabel) speakText(wordLabel);
+                    idx++;
+                } else {
+                    clearInterval(spellingPlaybackTimer);
+                }
+            };
+
+            highlightCard();
+            spellingPlaybackTimer = setInterval(highlightCard, 1100);
+        }
+
+        // ==========================================
+        // NAVEGAÇÃO, ESTANTES MODULARES E PROGRESSO
+        // ==========================================
+        function switchTab(tabName) {
+            ['shelves', 'spelling', 'quiz'].forEach(t => {
+                const view = document.getElementById(`view-${t}`);
+                const btn = document.getElementById(`tab-${t}`);
+                if (!view || !btn) return;
+                if (t === tabName) {
+                    view.classList.remove('hidden');
+                    btn.className = 'nav-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 bg-amber-400 text-slate-900 shadow-sm transition-all whitespace-nowrap';
+                } else {
+                    view.classList.add('hidden');
+                    btn.className = 'nav-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 text-slate-300 hover:bg-slate-700 transition-all whitespace-nowrap';
+                }
+            });
+
+            if (tabName === 'spelling') renderSpelling();
+            if (tabName === 'quiz') nextQuizQuestion();
+        }
+
+        function setSkinTone(tone) {
+            currentSkinTone = tone;
+            localStorage.setItem('librasflex_skin', tone);
+            document.querySelectorAll('.skin-btn').forEach(btn => {
+                if (btn.dataset.skin === tone) {
+                    btn.classList.add('ring-2', 'ring-amber-400', 'scale-110');
+                } else {
+                    btn.classList.remove('ring-2', 'ring-amber-400', 'scale-110');
+                }
+            });
+            renderShelves();
+            if (!document.getElementById('view-spelling').classList.contains('hidden')) renderSpelling();
+            if (!document.getElementById('view-quiz').classList.contains('hidden') && currentQuizSign) {
+                document.getElementById('quiz-svg-container').innerHTML = getHandVisualHTML(currentQuizSign.id);
+            }
+            if (activeModalSign) {
+                document.getElementById('modal-svg-container').innerHTML = getHandVisualHTML(activeModalSign.id);
+            }
+        }
+
+        function filterSector(sector) {
+            currentSectorFilter = sector;
+            document.querySelectorAll('.sector-filter-btn').forEach(btn => {
+                if (btn.dataset.sector === sector) {
+                    btn.classList.add('ring-2', 'ring-slate-900', 'shadow-sm');
+                } else {
+                    btn.classList.remove('ring-2', 'ring-slate-900', 'shadow-sm');
+                }
+            });
+            renderShelves();
+        }
+
+        function createBinCardHTML(item, secConfig) {
+            const isLearned = learnedIds.has(item.id);
+            return `
+                <div onclick="openSignModal('${item.id}')" class="group cursor-pointer bg-white rounded-2xl border-2 ${isLearned ? 'border-emerald-400 bg-emerald-50/20' : 'border-slate-200'} ${secConfig.borderHover} p-3 flex flex-col justify-between shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all relative">
+                    <div class="flex items-center justify-between gap-1 mb-2">
+                        <span class="px-2 py-0.5 rounded-md ${secConfig.headerBg} ${secConfig.badgeText} font-mono text-[10px] font-extrabold">
+                            ${item.code}
+                        </span>
+                        <div class="flex items-center gap-1">
+                            <button onclick="speakSignById('${item.id}', event)" title="Ouvir sinal" class="w-6 h-6 rounded-full bg-amber-100 hover:bg-amber-300 text-amber-900 text-xs flex items-center justify-center transition-colors">
+                                🔊
+                            </button>
+                            ${isLearned
+                                ? '<span class="w-5 h-5 rounded-full bg-emerald-500 text-white text-[10px] font-bold flex items-center justify-center" title="Aprendido">⭐</span>'
+                                : ''
+                            }
+                        </div>
+                    </div>
+
+                    <div class="w-full aspect-square bg-gradient-to-b from-sky-50 to-slate-100 rounded-xl p-2 flex items-center justify-center overflow-hidden border border-slate-100">
+                        <div class="bin-hand-preview w-full h-full flex items-center justify-center">
+                            ${getHandVisualHTML(item.id)}
+                        </div>
+                    </div>
+
+                    <div class="mt-2.5 text-center">
+                        <h4 class="font-display font-extrabold text-sm sm:text-base text-slate-900 leading-tight">${item.shortLabel}</h4>
+                        <p class="text-[11px] text-slate-500 line-clamp-2 mt-1 leading-snug">${item.tip}</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderShelves() {
+            const container = document.getElementById('shelves-container');
+            if (!container) return;
+
+            const query = (document.getElementById('search-input')?.value || '').trim().toLowerCase();
+            const sectorsToShow = currentSectorFilter === 'all' ? ['A', 'B', 'C'] : [currentSectorFilter];
+
+            const htmlBlocks = sectorsToShow.map(secKey => {
+                const sec = SECTORS_CONFIG[secKey];
+                const items = SIGNS_DATA.filter(item => {
+                    if (item.sector !== secKey) return false;
+                    if (!query) return true;
+                    return item.label.toLowerCase().includes(query) ||
+                           item.shortLabel.toLowerCase().includes(query) ||
+                           item.tip.toLowerCase().includes(query) ||
+                           item.code.toLowerCase().includes(query);
+                });
+
+                if (items.length === 0) return '';
+                const learnedCount = items.filter(i => learnedIds.has(i.id)).length;
+
+                return `
+                    <div class="bg-white rounded-3xl border-2 border-slate-200 shadow-sm overflow-hidden">
+                        <div class="${sec.headerBg} ${sec.badgeText} px-5 py-3.5 flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <h2 class="font-display font-extrabold text-base sm:text-lg">${sec.title}</h2>
+                                <p class="text-xs opacity-90">${sec.subtitle}</p>
+                            </div>
+                            <span class="px-3 py-1 rounded-xl bg-black/20 font-mono text-xs font-extrabold">
+                                ${learnedCount}/${items.length} aprendidos
+                            </span>
+                        </div>
+                        <div class="p-4 sm:p-5 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3.5 bg-slate-50/60">
+                            ${items.map(item => createBinCardHTML(item, sec)).join('')}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            container.innerHTML = htmlBlocks || `
+                <div class="bg-white rounded-3xl border-2 border-slate-200 p-10 text-center text-slate-500 font-medium">
+                    Nenhum sinal encontrado para "<strong>${query}</strong>".
+                </div>
+            `;
+        }
+
+        function updateProgressUI() {
+            const total = SIGNS_DATA.length;
+            const count = learnedIds.size;
+            const pct = Math.round((count / total) * 100);
+            const textEl = document.getElementById('progress-text');
+            const barEl = document.getElementById('progress-bar');
+            if (textEl) textEl.textContent = `${count}/${total}`;
+            if (barEl) barEl.style.width = `${pct}%`;
+        }
+
+        // ==========================================
+        // QUIZ VISUAL INTERATIVO
+        // ==========================================
+        function nextQuizQuestion() {
+            const feedback = document.getElementById('quiz-feedback');
+            if (feedback) feedback.classList.add('hidden');
+
+            const randomSign = SIGNS_DATA[Math.floor(Math.random() * SIGNS_DATA.length)];
+            currentQuizSign = randomSign;
+
+            const sec = SECTORS_CONFIG[randomSign.sector];
+            document.getElementById('quiz-category-label').textContent = sec.title;
+            document.getElementById('quiz-svg-container').innerHTML = getHandVisualHTML(randomSign.id);
+
+            const distractors = SIGNS_DATA
+                .filter(s => s.id !== randomSign.id && s.sector === randomSign.sector)
+                .sort(() => Math.random() - 0.5)
+                .slice(0, 3);
+
+            const options = [randomSign, ...distractors].sort(() => Math.random() - 0.5);
+            const optionsContainer = document.getElementById('quiz-options');
+            optionsContainer.innerHTML = options.map(opt => `
+                <button onclick="checkQuizAnswer('${opt.id}')" class="quiz-opt-btn p-4 rounded-2xl border-2 border-slate-200 hover:border-blue-500 hover:bg-blue-50 font-display font-extrabold text-base sm:text-lg text-slate-800 transition-all">
+                    ${opt.label}
+                </button>
+            `).join('');
+
+            speakText('Qual sinal esta mão está fazendo?');
+        }
+
+        function checkQuizAnswer(selectedId) {
+            const feedback = document.getElementById('quiz-feedback');
+            const buttons = document.querySelectorAll('.quiz-opt-btn');
+            buttons.forEach(b => b.disabled = true);
+
+            if (selectedId === currentQuizSign.id) {
+                quizStreak++;
+                playCheerSound(true);
+                speakText(`Muito bem! Esse sinal é ${currentQuizSign.label}!`);
+                document.getElementById('quiz-streak').textContent = `${quizStreak} ⭐`;
+                feedback.className = 'mt-5 w-full p-4 rounded-2xl text-center font-bold text-sm bg-emerald-100 text-emerald-800 border border-emerald-300';
+                feedback.innerHTML = `⭐ Muito bem! Este sinal é <strong>${currentQuizSign.label}</strong>!`;
+                feedback.classList.remove('hidden');
+                setTimeout(nextQuizQuestion, 1800);
+            } else {
+                quizStreak = 0;
+                playCheerSound(false);
+                speakText(`Quase! O sinal certo é ${currentQuizSign.label}.`);
+                document.getElementById('quiz-streak').textContent = `0 ⭐`;
+                feedback.className = 'mt-5 w-full p-4 rounded-2xl text-center font-bold text-sm bg-rose-100 text-rose-800 border border-rose-300';
+                feedback.innerHTML = `💡 Quase! O sinal correto era <strong>${currentQuizSign.label}</strong> (${currentQuizSign.tip})`;
+                feedback.classList.remove('hidden');
+                setTimeout(nextQuizQuestion, 2600);
+            }
+        }
+
+        // ==========================================
+        // INICIALIZAÇÃO DA APLICAÇÃO
+        // ==========================================
+        window.onload = function () {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.getVoices();
+            }
+            setSkinTone(currentSkinTone);
+            filterSector('all');
+            updateProgressUI();
+            renderShelves();
+        };
+    </script>
+</body>
+</html>
